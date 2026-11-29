@@ -5,60 +5,83 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>防災セットの選び方｜セット購入と自分でそろえる場合の違い、人数別の目安｜防災グッズナビ</title>
 <meta name="description" content="防災セットは「セットで買う」か「自分でそろえる」か。費用と手間、中身の自由度を比較し、人数別の選び方と、セット購入で失敗しないチェックポイントを解説します。">
-<script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-body{font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:#FBF8F1;color:#26241F;}
-.serif{font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;}
-.rule-double{border-top:3px double #26241F;}
-.memo{background:#FFFDF4;background-image:repeating-linear-gradient(#FFFDF4,#FFFDF4 27px,#E7DFC8 28px);border:1px solid #D8CFB4;box-shadow:2px 3px 0 rgba(38,36,31,.08);transform:rotate(-.4deg);}
-table.cmp{border-collapse:collapse;width:100%;}
-table.cmp th,table.cmp td{border:1px solid #C9C2AE;padding:10px 12px;text-align:left;vertical-align:top;}
-table.cmp th{background:#F1EBD8;}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
-<body class="antialiased">
+<body>
+<div class="progress" id="progress"></div>
 
-<header class="max-w-3xl mx-auto px-4 pt-5">
-<div class="flex items-center justify-between border-b-2 border-[#26241F] pb-3">
-<a href="index.html" class="serif font-extrabold text-xl">防災グッズ<span class="text-[#A62B1F]">ナビ</span></a>
-<nav class="text-sm space-x-4">
-<a href="index.html#articles" class="hover:text-[#A62B1F]">記事一覧</a>
-<a href="privacy.html" class="hover:text-[#A62B1F]">運営者情報</a>
+<header class="site-head">
+<div class="site-head-in">
+<a href="index.html" class="logo">防災グッズ<span class="accent">ナビ</span><small>BOUSAI GOODS NAVI</small></a>
+<nav class="site-nav">
+<a href="index.html#articles">記事一覧</a>
+<a href="index.html#numbers">数字で見る備蓄</a>
+<a href="privacy.html">運営者情報</a>
 </nav>
 </div>
 </header>
 
-<main class="max-w-3xl mx-auto px-4 py-10">
-<p class="text-xs font-bold tracking-widest text-[#A62B1F]">防災セット</p>
-<h1 class="serif text-3xl sm:text-4xl font-bold mt-3 leading-snug">防災セットの選び方<br>セット購入と自分でそろえる場合の違い</h1>
-<p class="text-sm text-stone-500 mt-4">防災ラボ編集部 ─ 2026年11月30日公開</p>
-<p class="text-sm text-stone-500 mt-1">※この記事にはアフィリエイト広告（PR）が含まれます。</p>
+<main class="wrap-narrow">
+<nav class="crumbs">
+<a href="index.html">トップ</a><span class="sep">›</span><span>防災セット</span><span class="sep">›</span><span>防災セットの選び方</span>
+</nav>
 
-<img src="https://images.pexels.com/photos/5125690/pexels-photo-5125690.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="救急用品と水を並べた備蓄品" class="w-full h-60 sm:h-72 object-cover mt-6">
-<p class="text-[11px] text-stone-400 mt-1">Photo: Pexels</p>
+<span class="kicker">防災セット</span>
+<h1 class="article-title">防災セットの選び方<br>セット購入と自分でそろえる場合の違い</h1>
+<p class="lede">防災セットのそろえ方は、「セットで買う」か「自分でそろえる」かの2つしかありません。費用と手間、中身の自由度を比べながら、人数別の考え方と失敗しないための確認項目を整理しました。</p>
+<div class="byline">
+<span class="who">防災ラボ編集部</span>
+<span>公開：2026年11月30日</span>
+<span>読了目安：約6分</span>
+</div>
+<p class="pr-note">※この記事にはアフィリエイト広告（PR）が含まれます。</p>
 
-<div class="mt-8 space-y-8 leading-loose text-[15.5px]">
+<figure class="photo">
+<img src="https://images.pexels.com/photos/5125690/pexels-photo-5125690.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="救急用品と水を並べた備蓄品のフラットレイ">
+<figcaption>Photo: Pexels</figcaption>
+</figure>
 
-<section>
-<h2 class="serif font-bold text-xl border-b-2 border-[#26241F] pb-2">まず決めるのは、買い方です</h2>
-<p class="mt-4">防災セットのそろえ方は、大きく分けて2つしかありません。「セットで買う」か「自分でそろえる」か。どちらが正解かではなく、時間と手間をどれだけかけられるかで選ぶのが現実的です。</p>
-<div class="overflow-x-auto mt-5">
-<table class="cmp text-sm leading-relaxed">
-<tr><th class="w-[22%]"></th><th>セット購入</th><th>自分でそろえる</th></tr>
+<nav class="toc">
+<p class="toc-title">目次</p>
+<ol>
+<li><a href="#how">まず決めるのは、買い方です</a></li>
+<li><a href="#check">セット購入で失敗しない、5つの確認項目</a></li>
+<li><a href="#people">人数別の考え方</a></li>
+<li><a href="#example">比較の基準として確認したセット</a></li>
+<li><a href="#after">買ったあとにやること</a></li>
+</ol>
+</nav>
+
+<div class="prose">
+
+<section id="how">
+<h2><span class="no">01</span>まず決めるのは、買い方です</h2>
+<p>防災セットのそろえ方は、大きく分けて2つしかありません。「セットで買う」か「自分でそろえる」か。どちらが正解かではなく、時間と手間をどれだけかけられるかで選ぶのが現実的です。</p>
+<div class="tbl-wrap">
+<table class="cmp">
+<thead><tr><th></th><th>セット購入</th><th>自分でそろえる</th></tr></thead>
+<tbody>
 <tr><th>始めやすさ</th><td>届いたらすぐ置ける。「ゼロから1」を作るのに向く</td><td>買い集める手間がかかる。買い漏れも起きやすい</td></tr>
 <tr><th>費用</th><td>1人用でおおよそ1万〜3万円が中心</td><td>単品の積み上げで抑えやすいが、総額は見えにくい</td></tr>
 <tr><th>中身の自由度</th><td>決まっている。家族に合わない品が混ざることも</td><td>家族構成に合わせて調整できる</td></tr>
 <tr><th>向いている人</th><td>まず備えを形にしたい人</td><td>少しずつ整えていける人</td></tr>
+</tbody>
 </table>
 </div>
-<p class="mt-4">迷ったら、まずセットで土台を作り、足りないものだけ単品で足す方法が無難です。セットの中身の確認方法は<a href="set.html" class="text-[#A62B1F] font-bold underline">「防災セットの中身チェック」</a>で詳しく書いています。</p>
+<p>迷ったら、まずセットで土台を作り、足りないものだけ単品で足す方法が無難です。セットの中身の確認方法は<a href="set.html">「防災セットの中身チェック」</a>で詳しく書いています。</p>
 </section>
 
-<section>
-<h2 class="serif font-bold text-xl border-b-2 border-[#26241F] pb-2">セット購入で失敗しない、5つの確認項目</h2>
-<ol class="list-decimal pl-6 mt-4 space-y-3">
+<figure class="photo mid">
+<img src="https://images.pexels.com/photos/6608038/pexels-photo-6608038.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="黒い台の上に並べたサバイバル用品">
+<figcaption>Photo: Anthony Acosta / Pexels</figcaption>
+</figure>
+
+<section id="check">
+<h2><span class="no">02</span>セット購入で失敗しない、5つの確認項目</h2>
+<ol>
 <li><strong>点数より、中身の内訳を見る。</strong>「○○点セット」の点数には小物も含まれます。水・食料・トイレ・ライト・ラジオなど、命に関わる品目が入っているかを先に確認してください。</li>
 <li><strong>水と食料の量を過信しない。</strong>セット内の水・食料は「避難の初期分」という位置づけのことが多く、自宅備蓄（水は1人1日3リットルが目安）とは別物です。</li>
 <li><strong>背負える重さかどうか。</strong>詰めすぎたリュックは持ち出せません。実際に背負って歩ける重さか確かめましょう。</li>
@@ -67,64 +90,95 @@ table.cmp th{background:#F1EBD8;}
 </ol>
 </section>
 
-<div class="memo p-6">
-<p class="text-xs font-bold tracking-widest text-[#A62B1F]">編集部のメモ</p>
-<p class="mt-2 leading-[28px] text-[15px]">取材や公的資料を見ていて感じるのは、立派なセットを持っている家庭ほど「中身を開けていない」という逆説です。買う行為で安心してしまうんですね。この記事を読んだら、まず今ある備えを開けてみてください。話はそこからです。</p>
+<div class="memo">
+<p class="memo-label">編集部のメモ</p>
+<p>公的資料や自治体の案内を見ていて感じるのは、立派なセットを持っている家庭ほど「中身を開けていない」という逆説です。買う行為で安心してしまうんですね。この記事を読んだら、まず今ある備えを開けてみてください。話はそこからです。</p>
+<p class="sign">─ 防災ラボ編集部</p>
 </div>
 
-<section>
-<h2 class="serif font-bold text-xl border-b-2 border-[#26241F] pb-2">人数別の考え方</h2>
-<ul class="list-disc pl-6 mt-4 space-y-2">
+<section id="people">
+<h2><span class="no">03</span>人数別の考え方</h2>
+<ul>
 <li><strong>一人暮らし</strong>：1人用セット1つと、水・食料の自宅備蓄で足りることが多いです</li>
 <li><strong>夫婦・カップル</strong>：2人用セット、または1人用×2。置き場所は玄関近くに統一すると持ち出しやすくなります</li>
-<li><strong>子育て家庭</strong>：大人用セットに、ミルク・おむつ・子どもの衣類を追加。<a href="kazoku.html" class="text-[#A62B1F] font-bold underline">家族構成別の備蓄リスト</a>も参考にしてください</li>
+<li><strong>子育て家庭</strong>：大人用セットに、ミルク・おむつ・子どもの衣類を追加。<a href="kazoku.html">家族構成別の備蓄リスト</a>も参考にしてください</li>
 <li><strong>高齢の家族がいる家庭</strong>：常備薬・お薬手帳のコピー・老眼鏡の予備は、セットには入っていません。必ず個別に足してください</li>
 </ul>
 </section>
 
-<section>
-<h2 class="serif font-bold text-xl border-b-2 border-[#26241F] pb-2">比較の基準として確認したセット</h2>
-<p class="mt-4">防災士と消防士が監修した44点セットが販売されています。「中身の内訳で比べる」とはどういうことか、公式ページのリストが良い基準になります（PR）。</p>
+<section id="example">
+<h2><span class="no">04</span>比較の基準として確認したセット</h2>
+<p>防災士と消防士が監修した44点セットが販売されています。「中身の内訳で比べる」とはどういうことか、公式ページのリストが良い基準になります（PR）。</p>
+<div class="pr-block">
 <p style="text-align:center;margin:16px 0 4px;"><a href="https://px.a8.net/svt/ejp?a8mat=4BGUE0+QSXNU+5HQC+5YJRM" rel="nofollow">防災士監修の防災グッズ44点セット</a>
 <img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BGUE0+QSXNU+5HQC+5YJRM" alt=""></p>
 <div style="text-align:center;margin:8px 0 16px;"><a href="https://px.a8.net/svt/ejp?a8mat=4BGUE0+QSXNU+5HQC+5YZ75" rel="nofollow">
 <img border="0" width="300" height="250" alt="" src="https://www26.a8.net/svt/bgt?aid=261126360045&wid=020&eno=01&mid=s00000025626001003000&mc=1"></a>
 <img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BGUE0+QSXNU+5HQC+5YZ75" alt=""></div>
+</div>
 </section>
 
-<section>
-<h2 class="serif font-bold text-xl border-b-2 border-[#26241F] pb-2">買ったあとにやること</h2>
-<p class="mt-4">セットは買って終わりではありません。中身を一度全部出して確認し、賞味期限・使用期限をメモして、家族と置き場所を共有するところまでが1セットです。見直しの日は、防災の日（9月1日）や年末の棚卸しに合わせておくと続きます。</p>
-<p class="text-sm text-stone-500 mt-4">※価格やセット内容は変更されることがあります。最新の内容は販売ページでご確認ください。</p>
+<section id="after">
+<h2><span class="no">05</span>買ったあとにやること</h2>
+<p>セットは買って終わりではありません。中身を一度全部出して確認し、賞味期限・使用期限をメモして、家族と置き場所を共有するところまでが1セットです。見直しの日は、防災の日（9月1日）や年末の棚卸しに合わせておくと続きます。</p>
+<p class="note">※価格やセット内容は変更されることがあります。最新の内容は販売ページでご確認ください。</p>
 </section>
 
 </div>
 
-<div class="mt-12">
-<div class="rule-double pt-4">
-<h2 class="serif font-bold text-lg">関連記事</h2>
+<div class="author-box">
+<div class="author-mark">防</div>
+<div>
+<h3>防災ラボ編集部</h3>
+<p>家庭の備蓄をテーマに、公的機関の案内や公表資料をもとに記事を編集しています。備蓄量の目安は内閣府・農林水産省などの案内を出典とし、商品を紹介する際は中身や仕様を確認できる公式情報を参照しています。</p>
 </div>
-<ul class="mt-2">
-<li class="border-b border-stone-300 py-3"><a href="set.html" class="font-bold hover:text-[#A62B1F]">防災セットの中身チェック｜リュック型に足りないもの、追加すべきもの</a></li>
-<li class="border-b border-stone-300 py-3"><a href="ryukku.html" class="font-bold hover:text-[#A62B1F]">防災リュックの中身リストと詰め方｜自分でそろえる持ち出し袋の作り方</a></li>
-<li class="border-b border-stone-300 py-3"><a href="mizu.html" class="font-bold hover:text-[#A62B1F]">水と電源の備え｜飲料水の目安量、簡易トイレ、ポータブル電源とライト</a></li>
-<li class="border-b border-stone-300 py-3"><a href="kazoku.html" class="font-bold hover:text-[#A62B1F]">家族構成別の備蓄リスト｜乳幼児、高齢者、ペットがいる家庭の追加項目</a></li>
+</div>
+
+<nav class="prevnext">
+<span class="empty">これが最新の記事です</span>
+<a href="nenmatsu-tanaoroshi.html" class="next"><span class="dir">次の記事 →</span><span class="ttl">年末の防災グッズ棚卸しチェックリスト｜期限切れと不足の確認</span></a>
+</nav>
+
+<div class="related">
+<div class="related-head"><h2>関連記事</h2></div>
+<ul>
+<li><a href="set.html">防災セットの中身チェック｜リュック型に足りないもの、追加すべきもの<span class="arr">→</span></a></li>
+<li><a href="ryukku.html">防災リュックの中身リストと詰め方｜自分でそろえる持ち出し袋の作り方<span class="arr">→</span></a></li>
+<li><a href="mizu.html">水と電源の備え｜飲料水の目安量、簡易トイレ、ポータブル電源とライト<span class="arr">→</span></a></li>
+<li><a href="kazoku.html">家族構成別の備蓄リスト｜乳幼児、高齢者、ペットがいる家庭の追加項目<span class="arr">→</span></a></li>
 </ul>
-</div>
-
-<div class="mt-8 text-center">
-<a href="index.html#articles" class="text-[#A62B1F] font-bold underline">記事一覧に戻る</a>
 </div>
 </main>
 
-<footer class="border-t-2 border-[#26241F]">
-<div class="max-w-4xl mx-auto px-4 py-6 text-center text-xs text-stone-500 space-y-2">
-<p>本サイトはアフィリエイト広告（Amazonアソシエイト、楽天アフィリエイト等）を利用しています。</p>
-<p>Amazonのアソシエイトとして、当メディアは適格販売により収入を得ています。</p>
-<p><a href="privacy.html" class="underline">プライバシーポリシー・運営者情報</a></p>
-<p>© 防災ラボ編集部</p>
+<footer class="site-foot">
+<div class="foot-in">
+<p class="foot-logo">防災グッズ<span class="accent">ナビ</span></p>
+<nav class="foot-nav">
+<a href="index.html">トップ</a>
+<a href="index.html#articles">記事一覧</a>
+<a href="privacy.html">プライバシーポリシー・運営者情報</a>
+</nav>
+<p class="foot-note">本サイトはアフィリエイト広告（Amazonアソシエイト、楽天アフィリエイト等）を利用しています。<br>Amazonのアソシエイトとして、当メディアは適格販売により収入を得ています。</p>
+<p class="foot-note" style="margin-top:.6rem;">© 防災ラボ編集部</p>
 </div>
 </footer>
 
+<script>
+(function(){
+  var bar=document.getElementById('progress');
+  function onScroll(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  document.querySelectorAll('ul.check li').forEach(function(li){
+    var box=li.querySelector('input[type="checkbox"]');
+    if(!box)return;
+    box.addEventListener('change',function(){li.classList.toggle('done',box.checked);});
+    li.addEventListener('click',function(e){if(e.target!==box){box.checked=!box.checked;li.classList.toggle('done',box.checked);}});
+  });
+})();
+</script>
 </body>
 </html>
