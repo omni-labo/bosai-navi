@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>防災備蓄の必要量計算ツール｜防災グッズナビ</title>
+<meta name="description" content="家族の人数と日数を入れるだけで、飲料水・食料・簡易トイレなど防災備蓄の必要量を計算する無料ツールです。公的機関の目安（水1人1日3リットル、トイレ1人1日5回分）をもとに計算します。入力内容はブラウザ内だけで処理され、送信・保存はされません。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF8F1;
+  --paper-deep:#F4EFE2;
+  --ink:#26241F;
+  --ink-soft:#57534A;
+  --ink-faint:#8A8578;
+  --red:#A62B1F;
+  --red-deep:#8C2318;
+  --line:#D9D2BE;
+  --line-dark:#26241F;
+  --card:#FFFDF7;
+  --gold:#A8742A;
+  --green:#4F7D4A;
+  --blue:#41708F;
+  --serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.8;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--red);color:#fff;}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem;}
+
+/* ---------- ヘッダー ---------- */
+.site-head{border-bottom:2px solid var(--line-dark);background:var(--paper);}
+.site-head-in{max-width:46rem;margin:0 auto;padding:.9rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.logo{font-family:var(--serif);font-weight:800;font-size:1.15rem;letter-spacing:.04em;text-decoration:none;color:var(--ink);white-space:nowrap;}
+.logo .accent{color:var(--red);}
+.logo small{display:block;font-family:var(--sans);font-weight:500;font-size:.6rem;letter-spacing:.28em;color:var(--ink-faint);margin-top:.1rem;}
+.head-link{font-size:.82rem;font-weight:500;color:var(--ink-soft);text-decoration:none;border-bottom:2px solid transparent;}
+.head-link:hover{color:var(--red);border-bottom-color:var(--red);}
+
+/* ---------- ヒーロー ---------- */
+.hero{padding:2.2rem 0 1.2rem;text-align:center;}
+.hero .kicker{font-size:.72rem;letter-spacing:.3em;color:var(--red);font-weight:700;}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.35;letter-spacing:.03em;margin:.7rem 0 .8rem;}
+.hero p{color:var(--ink-soft);font-size:.95rem;max-width:34rem;margin:0 auto;}
+
+/* ---------- 入力カード ---------- */
+.tool-card{
+  background:var(--card);
+  border:1.5px solid var(--line-dark);
+  border-radius:14px;
+  padding:1.6rem 1.4rem;
+  margin:1.6rem 0 1rem;
+  box-shadow:0 4px 0 var(--paper-deep);
+}
+.tool-card label.field-label{display:block;font-weight:700;font-size:.92rem;margin-bottom:.5rem;}
+.num-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.1rem;}
+.num-field input{
+  width:100%;
+  font-family:var(--sans);font-size:1.05rem;color:var(--ink);
+  border:1.5px solid var(--line);border-radius:10px;padding:.6rem .8rem;background:#fff;
+}
+.num-field input:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red);}
+.num-field .unit-note{font-size:.78rem;color:var(--ink-faint);margin-top:.25rem;}
+.mode-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.1rem;}
+.mode-row label{
+  flex:1;min-width:8rem;text-align:center;cursor:pointer;
+  border:1.5px solid var(--line);border-radius:999px;padding:.45rem .6rem;
+  font-size:.9rem;font-weight:600;color:var(--ink-soft);background:#fff;
+  transition:all .15s;
+}
+.mode-row input{position:absolute;opacity:0;pointer-events:none;}
+.mode-row label:has(input:checked){border-color:var(--red);color:var(--red-deep);background:var(--paper-deep);}
+.check-row{display:flex;align-items:center;gap:.55rem;font-size:.92rem;font-weight:600;color:var(--ink-soft);margin-bottom:1.2rem;cursor:pointer;}
+.check-row input{width:1.1rem;height:1.1rem;accent-color:var(--red);}
+.btn{
+  font-family:var(--sans);font-weight:700;font-size:1rem;cursor:pointer;
+  background:var(--red);color:#fff;border:none;border-radius:10px;padding:.65rem 1.6rem;
+  transition:background .15s;width:100%;
+}
+.btn:hover{background:var(--red-deep);}
+.btn-sub{
+  background:#fff;color:var(--ink-soft);border:1.5px solid var(--line);
+  font-size:.88rem;padding:.5rem 1.1rem;border-radius:999px;cursor:pointer;font-weight:600;font-family:var(--sans);
+}
+.btn-sub:hover{border-color:var(--red);color:var(--red-deep);}
+.form-error{display:none;color:var(--red-deep);font-size:.88rem;font-weight:600;margin-top:.7rem;}
+.privacy-note{margin-top:1rem;font-size:.8rem;color:var(--ink-faint);background:var(--paper);border:1px dashed var(--line);border-radius:8px;padding:.55rem .8rem;}
+
+/* ---------- 結果 ---------- */
+.result-head{display:none;margin:2rem 0 .4rem;}
+.result-head h2{font-family:var(--serif);font-size:1.35rem;font-weight:800;letter-spacing:.03em;}
+.result-head p{color:var(--ink-soft);font-size:.9rem;margin-top:.3rem;}
+.result-actions{display:none;margin:.8rem 0 0;}
+.result-grid{margin-top:1.2rem;display:flex;flex-direction:column;gap:1rem;}
+.item{
+  background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gray,#8A8578);
+  border-radius:10px;padding:1.1rem 1.2rem;
+}
+.item.cat-water{border-left-color:var(--blue);}
+.item.cat-food{border-left-color:var(--gold);}
+.item.cat-toilet{border-left-color:var(--red);}
+.item.cat-note{border-left-color:var(--green);}
+.item-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;}
+.chip{font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:.12rem .6rem;border-radius:999px;background:var(--paper-deep);color:var(--ink-soft);}
+.item h3{font-family:var(--serif);font-size:1.12rem;font-weight:800;margin:.45rem 0 .2rem;}
+.item .big{font-weight:700;font-size:1.25rem;}
+.item .big .num{font-size:1.7rem;color:var(--red-deep);}
+.item .formula{font-size:.86rem;color:var(--ink-soft);margin-top:.15rem;}
+.item .note{font-size:.88rem;color:var(--ink-soft);margin-top:.45rem;}
+.warn-box{
+  display:none;margin-top:1rem;background:#FBE3DC;border:1px solid var(--red);
+  border-radius:10px;padding:.9rem 1.1rem;font-size:.9rem;color:var(--red-deep);font-weight:600;
+}
+
+/* ---------- 準備中の案内 ---------- */
+.coming-box{
+  margin:2rem 0 0;background:var(--card);border:1.5px solid var(--line-dark);border-radius:14px;
+  padding:1.4rem 1.4rem;box-shadow:0 4px 0 var(--paper-deep);
+}
+.coming-box .kicker{font-size:.7rem;letter-spacing:.28em;color:var(--red);font-weight:700;}
+.coming-box h2{font-family:var(--serif);font-size:1.2rem;font-weight:800;margin:.5rem 0 .5rem;}
+.coming-box p{font-size:.92rem;color:var(--ink-soft);}
+.coming-box ul{padding-left:1.2rem;font-size:.92rem;color:var(--ink-soft);margin:.4rem 0;}
+
+/* ---------- 関連リンク・注意書き・フッター ---------- */
+.related{margin:2.2rem 0 0;}
+.related h2{font-family:var(--serif);font-size:1.1rem;font-weight:800;margin-bottom:.6rem;}
+.related ul{list-style:none;}
+.related li{border-bottom:1px solid var(--line);}
+.related a{display:block;padding:.65rem .2rem;text-decoration:none;font-weight:600;font-size:.95rem;}
+.related a:hover{color:var(--red);}
+.related .arr{color:var(--red);margin-left:.4rem;}
+.disclaimer{
+  margin:2.2rem 0;background:var(--paper-deep);border-radius:10px;padding:1.1rem 1.2rem;
+  font-size:.84rem;color:var(--ink-soft);
+}
+.disclaimer h2{font-size:.95rem;font-family:var(--serif);color:var(--ink);margin-bottom:.4rem;}
+.disclaimer ul{padding-left:1.2rem;}
+.site-foot{border-top:1px solid var(--line);margin-top:2.6rem;padding:1.4rem 0 2.2rem;text-align:center;font-size:.82rem;color:var(--ink-faint);}
+.site-foot a{color:var(--ink-soft);font-weight:600;text-decoration:none;}
+.site-foot a:hover{color:var(--red);}
+
+@media (max-width:560px){
+  .tool-card{padding:1.3rem 1rem;}
+  .num-grid{grid-template-columns:1fr;}
+  .item{padding:1rem;}
+}
+@media print{
+  .tool-card,.result-actions,.site-head,.hero p,.coming-box{display:none;}
+  body{background:#fff;}
+  .item{break-inside:avoid;border:1px solid #ccc;}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="site-head-in">
+    <a class="logo" href="../../">防災グッズ<span class="accent">ナビ</span><small>FREE TOOL</small></a>
+    <a class="head-link" href="../../">記事一覧へ</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">FREE TOOL</p>
+    <h1>防災備蓄の<br>必要量計算ツール</h1>
+    <p>家族の人数と日数を入れるだけで、飲料水・食料・簡易トイレなど、わが家に必要な備蓄量を数字で表示します。備蓄量の目安は、内閣府・農林水産省など公的機関の案内をもとにしています。</p>
+  </section>
+
+  <section class="tool-card" aria-label="入力フォーム">
+    <div class="num-grid">
+      <div class="num-field">
+        <label class="field-label" for="adults">大人の人数</label>
+        <input type="number" id="adults" min="0" max="20" step="1" value="2" inputmode="numeric">
+      </div>
+      <div class="num-field">
+        <label class="field-label" for="children">子どもの人数</label>
+        <input type="number" id="children" min="0" max="20" step="1" value="1" inputmode="numeric">
+        <p class="unit-note">子どもも大人と同じ目安量で計算します（多めに見積もる安全側の計算です）</p>
+      </div>
+    </div>
+    <div class="num-field" style="margin-bottom:1.1rem;">
+      <label class="field-label" for="days">目標日数</label>
+      <input type="number" id="days" min="1" max="30" step="1" value="3" inputmode="numeric">
+      <p class="unit-note">公的機関の案内では、最低3日分・できれば1週間分（7日分）が目安です</p>
+    </div>
+    <span class="field-label" id="home-label">住まいの形</span>
+    <div class="mode-row" role="radiogroup" aria-labelledby="home-label">
+      <label><input type="radio" name="home" value="house" checked>戸建て</label>
+      <label><input type="radio" name="home" value="apartment">マンション・集合住宅</label>
+    </div>
+    <label class="check-row"><input type="checkbox" id="pet">ペットがいる</label>
+    <button type="button" class="btn" id="calc">必要量を計算する</button>
+    <p class="form-error" id="form-error">人数を1人以上、日数を1日以上で入力してください。</p>
+    <p class="privacy-note">入力した人数や日数は、お使いのブラウザの中だけで計算に使われます。サーバーへの送信や保存は一切行いません。</p>
+  </section>
+
+  <section aria-live="polite">
+    <div class="result-head" id="result-head">
+      <h2 id="result-title">わが家の必要量</h2>
+      <p id="result-sub"></p>
+    </div>
+    <div class="warn-box" id="warn-box"></div>
+    <div class="result-grid" id="result-grid"></div>
+    <div class="result-actions" id="result-actions">
+      <button type="button" class="btn-sub" id="print-btn">このリストを印刷する</button>
+    </div>
+  </section>
+
+  <section class="coming-box">
+    <p class="kicker">COMING SOON</p>
+    <h2>計算した量を「管理」するシートは準備中です</h2>
+    <p>必要量が分かっても、そろえた後の在庫や賞味期限の管理が続かないと、備えは弱くなります。防災ラボ編集部では、計算結果をもとに買い足しと棚卸しができる管理シートつきのチェックリストを準備中です。</p>
+    <ul>
+      <li>家族の人数から必要量を当てはめる計算シート</li>
+      <li>在庫・賞味期限・保管場所を記録する備蓄管理シート</li>
+      <li>年2回の棚卸しチェックリスト</li>
+    </ul>
+    <p>公開の際は、このサイトと関連記事でお知らせします。まずは下の記事で、備えの考え方をご確認ください。</p>
+  </section>
+
+  <nav class="related">
+    <h2>あわせて読みたい</h2>
+    <ul>
+      <li><a href="../../hisaishoku.html">非常食の選び方と備蓄量の目安｜家族人数と日数からの計算例<span class="arr">→</span></a></li>
+      <li><a href="../../mizu.html">水と電源の備え｜飲料水の目安量、簡易トイレ、ポータブル電源とライト<span class="arr">→</span></a></li>
+      <li><a href="../../rolling.html">ローリングストックの始め方｜普段使いと備蓄を回すコツと置き場所<span class="arr">→</span></a></li>
+      <li><a href="../../nenmatsu-tanaoroshi.html">年末の防災グッズ棚卸しチェックリスト｜期限切れと不足の確認<span class="arr">→</span></a></li>
+    </ul>
+  </nav>
+
+  <section class="disclaimer">
+    <h2>ご利用にあたって</h2>
+    <ul>
+      <li>このツールの計算は、公的機関の案内による一般的な目安（飲料水1人1日3リットル、食料1人1日3食、簡易トイレ1人1日5回分）をもとにしています。実際の必要量は、家族の年齢・体格、地域の状況、災害の種類によって変わります。</li>
+      <li>乳幼児のミルク・離乳食、高齢者の常備薬、ペットフードなど、家族構成に応じた追加の備えもあわせてご準備ください。</li>
+      <li>避難に関する判断は、お住まいの自治体のハザードマップと最新の避難情報を必ずご確認ください。</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p><a href="../../">防災グッズナビ</a> の無料ツールです</p>
+  <p>備蓄の詳しい解説はサイト内の記事をご覧ください。</p>
+</footer>
+
+<script>
+'use strict';
+/* ================================================================
+   計算ロジック（公的機関の目安：水 1人1日3L／食料 1人1日3食
+   （主食6割・主菜3割・汁物ほか1割）／簡易トイレ 1人1日5回分）
+   ================================================================ */
+var WATER_PER_DAY = 3;   // リットル／人・日
+var MEALS_PER_DAY = 3;   // 食／人・日
+var TOILET_PER_DAY = 5;  // 回／人・日
+
+function clampInt(v, min, max) {
+  v = parseInt(v, 10);
+  if (isNaN(v)) v = min;
+  if (v < min) v = min;
+  if (v > max) v = max;
+  return v;
+}
+function calcBichiku(input) {
+  var adults = clampInt(input.adults, 0, 20);
+  var children = clampInt(input.children, 0, 20);
+  var days = clampInt(input.days, 1, 30);
+  var persons = adults + children;
+  var waterL = persons * days * WATER_PER_DAY;
+  var bottles = Math.ceil(waterL / 2);
+  var meals = persons * days * MEALS_PER_DAY;
+  var shushoku = Math.round(meals * 0.6);
+  var shusai = Math.round(meals * 0.3);
+  var shirumono = meals - shushoku - shusai;
+  var toilet = persons * days * TOILET_PER_DAY;
+  var toiletPacks = Math.ceil(toilet / 10);
+  return {
+    adults: adults, children: children, days: days, persons: persons,
+    waterL: waterL, bottles: bottles,
+    meals: meals, shushoku: shushoku, shusai: shusai, shirumono: shirumono,
+    toilet: toilet, toiletPacks: toiletPacks
+  };
+}
+function renderResult(r, home, pet) {
+  var html = '';
+  html += '<article class="item cat-water">'
+    + '<div class="item-head"><span class="chip">水</span></div>'
+    + '<h3>飲料水</h3>'
+    + '<p class="big"><span class="num">' + r.waterL + '</span> リットル</p>'
+    + '<p class="formula">計算式：' + r.persons + '人 × ' + r.days + '日 × 3リットル ＝ ' + r.waterL + 'リットル（2リットルペットボトル約' + r.bottles + '本分）</p>'
+    + '<p class="note">飲料と調理に使う水の目安です。水は1リットルで約1kgあるため、' + r.waterL + 'リットルで約' + r.waterL + 'kgになります。置き場所を分けられる場合は、分散して保管すると安心です。</p>'
+    + '</article>';
+  html += '<article class="item cat-food">'
+    + '<div class="item-head"><span class="chip">食料</span></div>'
+    + '<h3>食料（非常食・備蓄食）</h3>'
+    + '<p class="big">合計 <span class="num">' + r.meals + '</span> 食</p>'
+    + '<p class="formula">計算式：' + r.persons + '人 × ' + r.days + '日 × 3食 ＝ ' + r.meals + '食</p>'
+    + '<p class="note">配分の目安は、主食（アルファ米・パックご飯など）約' + r.shushoku + '食、主菜（缶詰・レトルトのおかず）約' + r.shusai + '食、汁物・その他（味噌汁・スープ・お菓子など）約' + r.shirumono + '食です。主食だけでは栄養が偏り、飽きも早く来ます。</p>'
+    + '</article>';
+  html += '<article class="item cat-toilet">'
+    + '<div class="item-head"><span class="chip">トイレ</span></div>'
+    + '<h3>簡易トイレ（携帯トイレ）</h3>'
+    + '<p class="big"><span class="num">' + r.toilet + '</span> 回分</p>'
+    + '<p class="formula">計算式：' + r.persons + '人 × ' + r.days + '日 × 5回 ＝ ' + r.toilet + '回分（10回分セットで約' + r.toiletPacks + 'セット）</p>'
+    + '<p class="note">断水や排水管の損傷で水洗トイレが使えなくなる事態は、戸建て・集合住宅を問わず起こります。食料より先に確保したい備えです。</p>'
+    + '</article>';
+  html += '<article class="item cat-note">'
+    + '<div class="item-head"><span class="chip">あわせて確認</span></div>'
+    + '<h3>量では計算できない備え</h3>'
+    + '<p class="note">常備薬は最低でも日数分、懐中電灯・ヘッドライトと予備電池、モバイルバッテリー（充電済みでケーブルと一緒に保管）もあわせて確認してください。'
+    + (pet ? 'ペットがいるご家庭は、ペットフードと水も家族分とは別に' + r.days + '日分を目安にご準備ください。' : '')
+    + '</p>'
+    + '</article>';
+  return html;
+}
+
+/* ================================================================
+   画面初期化（ブラウザ環境でのみ実行）
+   ================================================================ */
+if (typeof window !== 'undefined' && typeof document !== 'undefined' && document.getElementById) {
+  document.addEventListener('DOMContentLoaded', function () {
+    var error = document.getElementById('form-error');
+    var head = document.getElementById('result-head');
+    var sub = document.getElementById('result-sub');
+    var grid = document.getElementById('result-grid');
+    var actions = document.getElementById('result-actions');
+    var warn = document.getElementById('warn-box');
+
+    function calc() {
+      var input = {
+        adults: document.getElementById('adults').value,
+        children: document.getElementById('children').value,
+        days: document.getElementById('days').value
+      };
+      var home = document.querySelector('input[name="home"]:checked').value;
+      var pet = document.getElementById('pet').checked;
+      var r = calcBichiku(input);
+      if (r.persons === 0) {
+        error.style.display = 'block';
+        return;
+      }
+      error.style.display = 'none';
+      sub.textContent = '家族' + r.persons + '人（大人' + r.adults + '人・子ども' + r.children + '人）× ' + r.days + '日分で計算しました。いきなり大きな量をそろえようとせず、まず3日分を完成させ、次に1週間分を目指す二段階が現実的です。';
+      grid.innerHTML = renderResult(r, home, pet);
+      if (home === 'apartment' && r.days < 7) {
+        warn.textContent = 'マンション・集合住宅では、停電でエレベーターと給水ポンプが止まり、在宅避難が基本になります。支援物資も届きにくいため、最初から1週間分（7日分）を目標にするのが現実的です。';
+        warn.style.display = 'block';
+      } else {
+        warn.style.display = 'none';
+      }
+      head.style.display = 'block';
+      actions.style.display = 'block';
+      head.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    document.getElementById('calc').addEventListener('click', calc);
+    document.getElementById('print-btn').addEventListener('click', function () { window.print(); });
+  });
+}
+</script>
+</body>
+</html>
